@@ -34,17 +34,17 @@
   /* ---------- hero ---------- */
   .hero{padding:56px 0 72px}
   .hero .wrap{max-width:1040px; padding-top:8px}
-  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+  .hero-grid{display:grid; grid-template-columns:1fr 360px; gap:56px; align-items:center}
   @media(max-width:900px){ .hero-grid{grid-template-columns:1fr} .guide-card{display:none} }
-  .guide-card{position:relative; padding:44px 34px 38px; background:#fff;
+  .guide-card{position:relative; padding:34px 28px 30px; justify-self:end; background:#fff;
     border:1px solid var(--line); border-radius:6px;
     box-shadow:0 24px 50px rgba(140,34,76,.13), 0 2px 0 rgba(140,34,76,.06);
-    transform:rotate(-2deg);}
+    transform:rotate(-1.5deg);}
   .guide-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:9px;
     background:var(--pink); border-radius:6px 0 0 6px}
   .gc-top{font-size:10px; letter-spacing:.24em; text-transform:uppercase;
     color:var(--pink); font-weight:600; margin-bottom:18px}
-  .gc-title{font-family:"Playfair Display",Georgia,serif; font-weight:800; font-size:30px;
+  .gc-title{font-family:"Playfair Display",Georgia,serif; font-weight:800; font-size:26px;
     line-height:1.15; color:var(--deep); margin:0 0 16px}
   .gc-rule{width:44px; height:3px; background:var(--pink); margin-bottom:16px}
   .gc-sub{font-size:13.5px; color:var(--muted); line-height:1.5; margin:0 0 22px}
@@ -62,14 +62,15 @@
   .lede{font-size:clamp(17px,2.2vw,20px); color:var(--muted); margin:0 0 34px; max-width:34em}
 
   /* ---------- form ---------- */
-  form{display:flex; gap:10px; flex-wrap:wrap; max-width:520px}
+  form{display:flex; gap:10px; flex-wrap:nowrap; max-width:520px}
+  @media(max-width:640px){ form{flex-wrap:wrap} }
   input[type=email]{
-    flex:1 1 260px; padding:16px 18px; border:1px solid var(--line); border-radius:10px;
+    flex:1 1 auto; min-width:0; padding:16px 18px; border:1px solid var(--line); border-radius:10px;
     background:#fff; color:var(--ink); font-size:16px; font-family:inherit;
   }
   input[type=email]:focus{outline:2px solid var(--pink); outline-offset:2px; border-color:var(--pink)}
   button{
-    flex:0 0 auto; padding:16px 26px; border:0; border-radius:10px; cursor:pointer;
+    flex:0 0 auto; white-space:nowrap; padding:16px 26px; border:0; border-radius:10px; cursor:pointer;
     background:var(--pink); color:#fff; font-family:inherit; font-size:16px; font-weight:600;
     transition:transform .12s ease, background .12s ease;
   }
